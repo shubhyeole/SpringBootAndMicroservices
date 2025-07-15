@@ -14,45 +14,48 @@ public class LaunchStudentApp {
         Scanner sc=new Scanner(System.in);
         boolean status=true;
 do{
-
-
-        System.out.println("Save Student Details");
-        System.out.println("Enter Student Name");
-        String name=sc.next();
-        System.out.println("Enter Age: ");
-        int age=sc.nextInt();
-        System.out.println("Enter Street");
-        String street=sc.next();
-        System.out.println("Enter City Name");
-        String cityName=sc.next();
-        System.out.println("ENter the State Name");
-        String state=sc.next();
-
-        address.setStreet(street);
-        address.setCity(cityName);
-        address.setState(state);
-
-        student.setName(name);
-        student.setAge(age);
-        student.setAddress(address);
-
-        int currentSize = LocalDatabase.listOfStudent.size();
-        LocalDatabase.listOfStudent.add(student);
-        if(currentSize < LocalDatabase.listOfStudent.size()){
-            System.out.println("Student save Successfully");
-        }
     System.out.println("\n 1: Add Student \n2: Display Student \n0: Exit");
-        int choice=sc.nextInt();
-        switch (choice){
-            case 1:
-                break;
-            case 2:
+    int choice=sc.nextInt();
+    switch (choice){
+        case 1:
+            System.out.println("Save Student Details");
+            System.out.println("Enter Student Name");
+            String name=sc.next();
+            System.out.println("Enter Age: ");
+            int age=sc.nextInt();
+            System.out.println("Enter Street");
+            String street=sc.next();
+            System.out.println("Enter City Name");
+            String cityName=sc.next();
+            System.out.println("ENter the State Name");
+            String state=sc.next();
 
-                LocalDatabase.showStudents();
-                break;
-            default:
-                status=false;
-        }
+            address.setStreet(street);
+            address.setCity(cityName);
+            address.setState(state);
+
+            student.setName(name);
+            student.setAge(age);
+            student.setAddress(address);
+
+            int currentSize = LocalDatabase.listOfStudent.size();
+            LocalDatabase.listOfStudent.add(student);
+            if(currentSize < LocalDatabase.listOfStudent.size()){
+                System.out.println("Student save Successfully");
+            }
+            break;
+        case 2:
+            LocalDatabase.showStudents();
+            break;
+        default:
+            System.out.println("Apllication is CLosing");
+            status=false;
+    }
+
+
+
+
+
 
 
 
